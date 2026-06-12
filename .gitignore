@@ -1,0 +1,6 @@
+Builds/MacOSX/build/
+*.a
+*.dylib
+.DS_Store
+*.xcuserstate
+xcuserdata/
