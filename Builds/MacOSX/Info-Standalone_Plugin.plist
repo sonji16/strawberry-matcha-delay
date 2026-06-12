@@ -8,11 +8,11 @@
     <key>CFBundleIconFile</key>
     <string></string>
     <key>CFBundleIdentifier</key>
-    <string>com.yourcompany._177delayy</string>
+    <string>com.JiwooSon.StrawberryMatchaDelay</string>
     <key>CFBundleName</key>
-    <string>177delayy</string>
+    <string>Strawberry Matcha Delay</string>
     <key>CFBundleDisplayName</key>
-    <string>177delayy</string>
+    <string>Strawberry Matcha Delay</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleSignature</key>

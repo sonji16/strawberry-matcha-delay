@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<JUCERPROJECT id="L3X1Es" name="177delayy" projectType="audioplug" useAppConfig="0"
-              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" pluginChannelConfigs="{2,2}">
-  <MAINGROUP id="OR6bUI" name="177delayy">
+<JUCERPROJECT id="L3X1Es" name="Strawberry Matcha Delay" projectType="audioplug"
+              useAppConfig="0" addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1"
+              pluginChannelConfigs="{2,2}" companyName="Jiwoo Son" companyEmail="sonjiwoo16@gmail.com"
+              pluginName="Strawberry Matcha Delay" pluginManufacturer="Jiwoo Son"
+              pluginDesc="Strawberry Matcha Delay" version="1.0.0" pluginFormats="buildAU,buildVST3"
+              pluginVST3Category="Delay" pluginManufacturerCode="Csjw" pluginCode="Stmd"
+              companyWebsite="www.xelestial.net" bundleIdentifier="com.jiwooson.strawberry-matcha-delay">
+  <MAINGROUP id="OR6bUI" name="Strawberry Matcha Delay">
     <GROUP id="{F907146B-9F50-ABF1-BD13-66086A01FE9D}" name="Fonts">
       <FILE id="tm8Q1O" name="Talina DEMO.otf" compile="0" resource="1" file="../../../Downloads/talina-demo/Talina DEMO.otf"
             xcodeResource="1"/>
@@ -45,8 +50,8 @@
   <EXPORTFORMATS>
     <XCODE_MAC targetFolder="Builds/MacOSX">
       <CONFIGURATIONS>
-        <CONFIGURATION isDebug="1" name="Debug" targetName="177delayy"/>
-        <CONFIGURATION isDebug="0" name="Release" targetName="177delayy"/>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="Strawberry Matcha Delay"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="Strawberry Matcha Delay"/>
       </CONFIGURATIONS>
       <MODULEPATHS>
         <MODULEPATH id="juce_audio_basics" path="../../../../../Applications/JUCE/modules"/>

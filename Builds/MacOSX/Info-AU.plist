@@ -8,11 +8,11 @@
     <key>CFBundleIconFile</key>
     <string></string>
     <key>CFBundleIdentifier</key>
-    <string>com.yourcompany._177delayy</string>
+    <string>com.jiwooson.strawberry-matcha-delay</string>
     <key>CFBundleName</key>
-    <string>177delayy</string>
+    <string>Strawberry Matcha Delay</string>
     <key>CFBundleDisplayName</key>
-    <string>177delayy</string>
+    <string>Strawberry Matcha Delay</string>
     <key>CFBundlePackageType</key>
     <string>BNDL</string>
     <key>CFBundleSignature</key>
@@ -29,17 +29,17 @@
     <array>
       <dict>
         <key>name</key>
-        <string>yourcompany: 177delayy</string>
+        <string>Jiwoo Son: Strawberry Matcha Delay</string>
         <key>description</key>
-        <string>177delayy</string>
+        <string>Strawberry Matcha Delay</string>
         <key>factoryFunction</key>
-        <string>_177delayyAUFactory</string>
+        <string>StrawberryMatchaDelayAUFactory</string>
         <key>manufacturer</key>
-        <string>Manu</string>
+        <string>Csjw</string>
         <key>type</key>
         <string>aufx</string>
         <key>subtype</key>
-        <string>L3x1</string>
+        <string>Stmd</string>
         <key>version</key>
         <integer>65536</integer>
         <key>resourceUsage</key>
