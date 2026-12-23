@@ -266,8 +266,20 @@ juce::AudioProcessorEditor* _177delayyAudioProcessor::createEditor()
     return new _177delayyAudioProcessorEditor (*this);
 }
 
-void _177delayyAudioProcessor::getStateInformation (juce::MemoryBlock&) {}
-void _177delayyAudioProcessor::setStateInformation (const void*, int) {}
+// saves all parameter values with the DAW project or preset
+void _177delayyAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
+{
+    if (auto xml = parms.copyState().createXml())
+        copyXmlToBinary (*xml, destData);
+}
+
+// restores the saved parameter values when the project or preset is opened
+void _177delayyAudioProcessor::setStateInformation (const void* data, int sizeInBytes)
+{
+    if (auto xml = getXmlFromBinary (data, sizeInBytes))
+        if (xml->hasTagName (parms.state.getType()))
+            parms.replaceState (juce::ValueTree::fromXml (*xml));
+}
 
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter()
 {
