@@ -4,7 +4,7 @@
               useAppConfig="0" addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1"
               pluginChannelConfigs="{2,2}" companyName="Jiwoo Son" companyEmail="sonjiwoo16@gmail.com"
               pluginName="Strawberry Matcha Delay" pluginManufacturer="Jiwoo Son"
-              pluginDesc="Strawberry Matcha Delay" version="1.0.0" pluginFormats="buildAU,buildVST3"
+              pluginDesc="Strawberry Matcha Delay" version="1.0.1" pluginFormats="buildAU,buildVST3"
               pluginVST3Category="Delay" pluginManufacturerCode="Csjw" pluginCode="Stmd"
               companyWebsite="www.xelestial.net" bundleIdentifier="com.jiwooson.strawberry-matcha-delay">
   <MAINGROUP id="OR6bUI" name="Strawberry Matcha Delay">
