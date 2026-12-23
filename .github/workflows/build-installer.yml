@@ -48,6 +48,10 @@ jobs:
           cmake -S ci -B ci/b -DCMAKE_BUILD_TYPE=Release > /dev/null
           cmake --build ci/b --target host -j4 > "$RUNNER_TEMP/host.log" 2>&1 || { tail -40 "$RUNNER_TEMP/host.log"; exit 1; }
           "$(find ci/b -type f -name host -perm -u+x | head -1)" "/Library/Audio/Plug-Ins/VST3/$NAME.vst3" "AudioUnit:Effects/aufx,$CODE,Csjw"
+      - name: Same plugin ID as the previous release
+        run: |
+          grep CID "/Library/Audio/Plug-Ins/VST3/$NAME.vst3/Contents/Resources/moduleinfo.json"
+          grep -q "ABCDEF019182FAEB43736A7753746D64" "/Library/Audio/Plug-Ins/VST3/$NAME.vst3/Contents/Resources/moduleinfo.json"
       - uses: actions/upload-artifact@v4
         with:
           name: installer
