@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(StateTest VERSION 1.0.0 LANGUAGES C CXX OBJC OBJCXX)
+set(CMAKE_CXX_STANDARD 17)
+add_subdirectory(/Applications/JUCE juce)
+juce_add_console_app(host)
+target_sources(host PRIVATE host.cpp)
+target_compile_definitions(host PRIVATE JUCE_PLUGINHOST_VST3=1 JUCE_PLUGINHOST_AU=1 JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
+target_link_libraries(host PRIVATE juce::juce_audio_processors juce::juce_audio_utils)

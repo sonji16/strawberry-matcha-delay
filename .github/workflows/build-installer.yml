@@ -1,0 +1,54 @@
+name: Build installer
+on:
+  push:
+    branches: [build-installer]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      NAME: "Strawberry Matcha Delay"
+      SLUG: strawberry-matcha-delay
+      VER: "1.0.1"
+      CODE: Stmd
+    steps:
+      - uses: actions/checkout@v4
+      - name: JUCE 8.0.12
+        run: |
+          sudo git clone -q --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git /Applications/JUCE
+          sudo chown -R "$USER" /Applications/JUCE
+          python3 ci/resources.py
+      - name: Build Release (Apple silicon + Intel)
+        run: |
+          set -o pipefail
+          cd Builds/MacOSX
+          xcodebuild -project "$NAME.xcodeproj" -target "$NAME - All" -configuration Release ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO SYMROOT="$PWD/build" -jobs 4 > "$RUNNER_TEMP/build.log" 2>&1 || { grep -E 'error|FAILED' "$RUNNER_TEMP/build.log" | head -40; tail -40 "$RUNNER_TEMP/build.log"; exit 1; }
+          ls -la build/Release
+      - name: Package
+        run: |
+          mkdir -p root/VST3 root/Components out
+          ditto "Builds/MacOSX/build/Release/$NAME.vst3" "root/VST3/$NAME.vst3"
+          ditto "Builds/MacOSX/build/Release/$NAME.component" "root/Components/$NAME.component"
+          for b in root/*/*; do codesign --verify --deep --strict "$b"; lipo -archs "$b/Contents/MacOS/$NAME"; plutil -extract CFBundleShortVersionString raw "$b/Contents/Info.plist"; plutil -extract LSMinimumSystemVersion raw "$b/Contents/Info.plist"; done
+          pkgbuild --root root --identifier "com.jiwooson.$SLUG" --version "$VER" --install-location /Library/Audio/Plug-Ins/ "out/$NAME.pkg"
+          pkgutil --payload-files "out/$NAME.pkg"
+          rm -rf root ~/Library/Audio/Plug-Ins
+      - name: Install and validate
+        run: |
+          sudo installer -pkg "out/$NAME.pkg" -target /
+          find /Library/Audio/Plug-Ins -maxdepth 2 -name "$NAME*"
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          sleep 3
+          auval -v aufx $CODE Csjw | tail -25
+          auval -v aufx $CODE Csjw > /dev/null
+      - name: Save and restore test
+        run: |
+          cmake -S ci -B ci/b -DCMAKE_BUILD_TYPE=Release > /dev/null
+          cmake --build ci/b --target host -j4 > "$RUNNER_TEMP/host.log" 2>&1 || { tail -40 "$RUNNER_TEMP/host.log"; exit 1; }
+          "$(find ci/b -type f -name host -perm -u+x | head -1)" "/Library/Audio/Plug-Ins/VST3/$NAME.vst3" "AudioUnit:Effects/aufx,$CODE,Csjw"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: out/*.pkg
