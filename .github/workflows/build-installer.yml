@@ -15,9 +15,9 @@ jobs:
       CODE: Stmd
     steps:
       - uses: actions/checkout@v4
-      - name: JUCE 8.0.12
+      - name: JUCE 8.0.13
         run: |
-          sudo git clone -q --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git /Applications/JUCE
+          sudo git clone -q --depth 1 --branch 8.0.13 https://github.com/juce-framework/JUCE.git /Applications/JUCE
           sudo chown -R "$USER" /Applications/JUCE
           python3 ci/resources.py
       - name: Build Release (Apple silicon + Intel)
